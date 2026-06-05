@@ -1,78 +1,109 @@
-# Expense Tracker (Java + MySQL + Swing)
-A simple **Expense Tracker Application** built with **Java (Swing)** and **MySQL**, where users can manage categories and expenses. The project demonstrates **JDBC database connectivity**, **DAO design pattern**, and a clean separation of model and database logic. 
+# 💰 Personal Expense Tracker
 
-# Features
-- Manage expense **categories** (Food, Travel, Shopping, etc.)
-- Add **expenses** with description, amount, and category
-- Auto-generated `created_at` and `updated_at` timestamps
-- MySQL database integration
-- Swing GUI (extensible)
+A desktop-based Personal Expense Tracker developed using Java, JDBC, MySQL, and Swing. The application helps users manage daily expenses efficiently by allowing them to add, update, view, and delete expense records while organizing them into categories.
 
-## Database Setup
+## 🚀 Features
 
-### 1. Create Database
-```sql
-CREATE DATABASE expenseTracker;
-USE expenseTracker;
+- Add new expenses
+- View all recorded expenses
+- Update existing expense details
+- Delete expense records
+- Manage expense categories
+- Store data securely in MySQL database
+- User-friendly graphical interface using Java Swing
+- DAO-based architecture for better code organization
+
+## 🛠️ Tech Stack
+
+- Java
+- JDBC
+- MySQL
+- Java Swing
+- Maven
+- DAO Design Pattern
+
+## 📂 Project Structure
+
+```
+src
+├── main
+│   ├── java
+│   │   ├── dao
+│   │   ├── gui
+│   │   ├── model
+│   │   ├── util
+│   │   └── Main.java
 ```
 
-### 2. create table category
-```CREATE TABLE category (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    category_name VARCHAR(255) UNIQUE NOT NULL
-);
-```
+## 🗄️ Database Design
 
-### 3. create table expense
-```CREATE TABLE expense (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    amount INT NOT NULL,
-    description VARCHAR(255),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    category_id INT NOT NULL,
-    FOREIGN KEY (category_id) REFERENCES category(id) ON DELETE CASCADE
-);
-```
+### Category Table
 
-# Technologies Used
-- Java 17+ (or compatible version)
+| Column Name | Type |
+|------------|------|
+| id | INT |
+| category_name | VARCHAR |
 
-- MySQL 8+
+### Expense Table
 
-- Maven (if using dependencies)
+| Column Name | Type |
+|------------|------|
+| id | INT |
+| amount | DOUBLE |
+| description | VARCHAR |
+| category_id | INT |
+| created_at | TIMESTAMP |
+| updated_at | TIMESTAMP |
 
-- JDBC driver (mysql-connector-j)
+## ⚙️ How It Works
 
-# Project Structure
+1. User enters expense details.
+2. Application validates the input.
+3. JDBC establishes a connection with MySQL.
+4. Expense data is stored in the database.
+5. Users can retrieve, update, or delete records through the GUI.
 
-expense-tracker/
+## 🎯 Learning Outcomes
 
-│── src/
+Through this project, I gained hands-on experience with:
 
-│   ├── main/java/com/tracker
+- JDBC Connectivity
+- CRUD Operations
+- MySQL Database Integration
+- Java Swing GUI Development
+- DAO Design Pattern
+- Exception Handling
+- Object-Oriented Programming (OOP)
 
-│   │   ├── model/
+## 📸 Application Modules
 
-│   │   │   └── Expense.java, Category.java
+### Expense Management
+- Add Expense
+- View Expense
+- Update Expense
+- Delete Expense
 
-│   │   ├── dao/
+### Category Management
+- Create Category
+- View Categories
+- Update Categories
+- Delete Categories
 
-│   │   │   └── ExpenseDAO.java, CategoryDAO.java
+## 🔮 Future Enhancements
 
-│   │   ├── gui/
+- Monthly Expense Reports
+- Budget Tracking
+- Expense Analytics Dashboard
+- Export Data to Excel/PDF
+- User Authentication
+- Charts and Graphs
 
-│   │   │   └── MainGUI.java
+## 👨‍💻 Author
 
-│   │   └── DatabaseConnection.java
+**Divyansh Gaur**
 
-│   └──-|
+GitHub: https://github.com/DivyanshGaur17
 
-│       └── Main.java
+---
 
-│── pom.xml
-
-│── README.md
-
-# Author
-Created by Mohamed Asharaf
+⭐ If you found this project useful, feel free to star the repository.
